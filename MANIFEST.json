@@ -1,0 +1,297 @@
+{
+  "$comment": "Inventory of the submission package. Regenerate with python3 scripts/manifest.py.",
+  "root": ".",
+  "n_files": 47,
+  "n_text_files": 47,
+  "total_text_bytes": 427258,
+  "limits": {
+    "max_files": 50,
+    "max_file_bytes": 512000,
+    "max_total_bytes": 2097152
+  },
+  "violations": [],
+  "files": [
+    {
+      "path": "GITHUB_URL.txt",
+      "bytes": 786,
+      "text": true,
+      "sha256": "522213ab601558870246ba38c83d6c0ed5a6241870f5817545ae8b72190edf53"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3797,
+      "text": true,
+      "sha256": "af65bc6de25072a4d91850ca9c591304a68b1555952a0896825b7e11c4d38345"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 9837,
+      "text": true,
+      "sha256": "e59bf7e457ac69f99b167d66ac0b29bb933de896734552e084087c03b9c59d39"
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 7570,
+      "text": true,
+      "sha256": "45c4f94de47c8052d936599d0f58bcb6c73161653a7be42ea5317060010dd6df"
+    },
+    {
+      "path": "config/chart_rules.json",
+      "bytes": 8080,
+      "text": true,
+      "sha256": "fc58e9f635eaab86afee56b83d3bcf4ea9acdb748371bb96a084e9ae33a33a47"
+    },
+    {
+      "path": "config/journal_specs.json",
+      "bytes": 2965,
+      "text": true,
+      "sha256": "d8edcaf58c8fb3d54d943fc6b0fe058d020b4b1858d87760c82a2fd1369f98dd"
+    },
+    {
+      "path": "config/palette.json",
+      "bytes": 2529,
+      "text": true,
+      "sha256": "7459e540d29dac36f6dd10cb3f35eb833311cd0ced9443751a42e33fe0c4376f"
+    },
+    {
+      "path": "examples/synthetic/README.md",
+      "bytes": 2659,
+      "text": true,
+      "sha256": "960d327b6a2304b8fb581ee4f776d64204c0870a0153b3c5df50412f31d12f87"
+    },
+    {
+      "path": "examples/synthetic/baseline_naive.py",
+      "bytes": 2842,
+      "text": true,
+      "sha256": "4ae657f28def6936b4bc54b642551293e308e55ce7cffa2f710ecc0b10dc7bed"
+    },
+    {
+      "path": "examples/synthetic/case_long.json",
+      "bytes": 687,
+      "text": true,
+      "sha256": "b558f233c3fe2e9a7b6cc98510a1c60117374f689bdd4614f8ebf674398fb48e"
+    },
+    {
+      "path": "examples/synthetic/case_smoke.json",
+      "bytes": 678,
+      "text": true,
+      "sha256": "e1e42d1bd14e24681924870e3308668c92d55e3123186bd444f1efcc17e6b4ba"
+    },
+    {
+      "path": "examples/synthetic/compare.py",
+      "bytes": 7350,
+      "text": true,
+      "sha256": "27c694abb8bad69471a07503b8b828ef85131d4e567ef1580a6e24d91e574087"
+    },
+    {
+      "path": "examples/synthetic/data_long.csv",
+      "bytes": 833,
+      "text": true,
+      "sha256": "e6e0299a4228596a384a3b06f63d1a9de846f5609598397f6891784ec6f44ed1"
+    },
+    {
+      "path": "examples/synthetic/data_smoke.csv",
+      "bytes": 2174,
+      "text": true,
+      "sha256": "b7a2ffbc5d160783ca0f977ce91299fc607a7553dc76ba3a70b751bc79aaaafe"
+    },
+    {
+      "path": "examples/synthetic/make_data.py",
+      "bytes": 3045,
+      "text": true,
+      "sha256": "a81e1bf59b97cfb655cfa194ce4c3091f99d2f053b951ce7e12ecc49378cc666"
+    },
+    {
+      "path": "examples/synthetic/expected/README.md",
+      "bytes": 1549,
+      "text": true,
+      "sha256": "98924392e5c6692298ea1ab4409e8c464b58367c50d67eea0ec3e48dd7b148ae"
+    },
+    {
+      "path": "examples/synthetic/expected/fig1.svg",
+      "bytes": 14636,
+      "text": true,
+      "sha256": "8f29a3a3c8747f8f98f199dd75b0bc0f44878747fac71db890cd19ee0122b59b"
+    },
+    {
+      "path": "examples/synthetic/expected/fig1_caption.md",
+      "bytes": 1902,
+      "text": true,
+      "sha256": "15603c9dc643e76f22df294153127e7a771ef7f641dbc03f1ef0362eb22c7703"
+    },
+    {
+      "path": "examples/synthetic/expected/result_excerpt.json",
+      "bytes": 5644,
+      "text": true,
+      "sha256": "225dac9f597794a2c29aa7eb99d3f7b6d2cec623d30f5aa058141f4361d79cb0"
+    },
+    {
+      "path": "references/ANNOTATION_AND_CAPTION.md",
+      "bytes": 3233,
+      "text": true,
+      "sha256": "1d74b2f9a02dd4b9d329bb7dbfca7ebd6f406735aa97f81a7e29c633a8bfaf98"
+    },
+    {
+      "path": "references/CHART_SELECTION.md",
+      "bytes": 4422,
+      "text": true,
+      "sha256": "fc2626be9ab21c7192846bb9dea219992cb5fb2f9039c59493cf0be948876c72"
+    },
+    {
+      "path": "references/ENCODING_AND_PALETTE.md",
+      "bytes": 3531,
+      "text": true,
+      "sha256": "20824b2401e6bc0b6a06374787409e043ed0d568d8ba5d02972771411e34c7d3"
+    },
+    {
+      "path": "references/EXPORT_SPECS.md",
+      "bytes": 3035,
+      "text": true,
+      "sha256": "ba29ea15ab4a9c9ea6028adfcc795e88b35d231bba1c2d1b6942db6dc250b5b7"
+    },
+    {
+      "path": "references/FONTS.md",
+      "bytes": 2711,
+      "text": true,
+      "sha256": "09993594da400c2bc0c5348aeffd33b9d14927d57f974b8ce2718a29840c20e4"
+    },
+    {
+      "path": "references/LIMITATIONS.md",
+      "bytes": 3630,
+      "text": true,
+      "sha256": "70022735b73a4ab6de890f389409f664fd17ba7f84b1890b15ad0331cdd69135"
+    },
+    {
+      "path": "references/RESULT_SCHEMA.md",
+      "bytes": 4717,
+      "text": true,
+      "sha256": "53f05c16ce2fc2f5fd9d2a72a0482fd973a1aa2088a40a297d20ecd9ae3b6b75"
+    },
+    {
+      "path": "references/SELF_CHECK.md",
+      "bytes": 4310,
+      "text": true,
+      "sha256": "2aefdd60e31a714eb5b47291bc1ae4e9b8ca8533075eaf32062d7a1750a0ef99"
+    },
+    {
+      "path": "references/TROUBLESHOOTING.md",
+      "bytes": 4402,
+      "text": true,
+      "sha256": "1b28966826ef3a625f7a75f3e12aa41db703479cc60117997a7bef44b06a48b3"
+    },
+    {
+      "path": "references/WORKFLOW.md",
+      "bytes": 4829,
+      "text": true,
+      "sha256": "e37c7c34f79cac664c224b86377070af80cbf0f895defe1509e0ed787ec651d1"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "bytes": 269,
+      "text": true,
+      "sha256": "f622ba958490fb68d8fd8c5b78eb95886d814e693a0f6e5872b7ced19a94d065"
+    },
+    {
+      "path": "scripts/canvas.py",
+      "bytes": 32359,
+      "text": true,
+      "sha256": "bed530e758dce174abc68acaff4a1955eb76017fd542ccca3e3e4c0e49c91c7f"
+    },
+    {
+      "path": "scripts/caption.py",
+      "bytes": 15521,
+      "text": true,
+      "sha256": "5a014ab35ebf76d12859ab702ee0436efe3436d1537122f796fdf2a909a6d82e"
+    },
+    {
+      "path": "scripts/caseio.py",
+      "bytes": 10751,
+      "text": true,
+      "sha256": "ab47ee61391632b0a28e78c602b1d997faf4d915ef994d5e2d12604c771bd1fc"
+    },
+    {
+      "path": "scripts/charts.py",
+      "bytes": 34958,
+      "text": true,
+      "sha256": "a9b5c5b7fb7a1e5051127e153ff093e799ecceaa9058fe43020e1a01dfc80b89"
+    },
+    {
+      "path": "scripts/checks.py",
+      "bytes": 17002,
+      "text": true,
+      "sha256": "0447bfd33a8d7d13b21d9f3d9e06718fe5db9d961e3ae6332d5d2f615291d06d"
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 11228,
+      "text": true,
+      "sha256": "aa6c89b751d49dc71d4938737bb7877a46bd0e197c00d74a3615412fa33a2be3"
+    },
+    {
+      "path": "scripts/loader.py",
+      "bytes": 24460,
+      "text": true,
+      "sha256": "7754bd97b04b959eccc4fdfc2cb3997797bb492407b1bc703fa2e6edce26b592"
+    },
+    {
+      "path": "scripts/manifest.py",
+      "bytes": 4332,
+      "text": true,
+      "sha256": "1d894a1e8c6b4ef2f9420cac5ab870cb8452fef3ccd29101fe6010b30ad29534"
+    },
+    {
+      "path": "scripts/profile.py",
+      "bytes": 14115,
+      "text": true,
+      "sha256": "d12224af0dd450ae21e47618c751ede6ccb92f265bbac85d6c76ff5686297d07"
+    },
+    {
+      "path": "scripts/report.py",
+      "bytes": 21726,
+      "text": true,
+      "sha256": "5bb6f0d67505d7a410dfbb4e0c8a8dca6b9513a723061964d703ed0344485912"
+    },
+    {
+      "path": "scripts/select.py",
+      "bytes": 39312,
+      "text": true,
+      "sha256": "59d1fa694a1312cbc6250fc81b6043a8a65a3077c25f89642c9cd63311521442"
+    },
+    {
+      "path": "scripts/selftest.py",
+      "bytes": 10875,
+      "text": true,
+      "sha256": "848efb24a16680cf22b3c0d8571920facc976ee27e81c29d6df74ec0279feffc"
+    },
+    {
+      "path": "scripts/statsx.py",
+      "bytes": 24241,
+      "text": true,
+      "sha256": "34701e20d3c7571a26e64d7a85985b2bc85be1b4016482605e83984ca4b9c368"
+    },
+    {
+      "path": "scripts/viz_pipeline.py",
+      "bytes": 26248,
+      "text": true,
+      "sha256": "1c1c3f1cacf732303be97aef4f92c41c03cdfd3ed860f2ed0ce14f6d0a60c231"
+    },
+    {
+      "path": "scripts/xlsread.py",
+      "bytes": 17969,
+      "text": true,
+      "sha256": "738c779cf0783ce0beaebb2e517e88336f12cde2d2e672a2ba831c84dad70b11"
+    },
+    {
+      "path": "templates/caption_template.md",
+      "bytes": 2160,
+      "text": true,
+      "sha256": "65b62355eddae01801f981a60ffab14d3de164b6287a8195a734239aaac24045"
+    },
+    {
+      "path": "templates/case_skeleton.json",
+      "bytes": 1349,
+      "text": true,
+      "sha256": "30cace95cf95ba658f71b9565e42613e9b85c5e1d9727371eacd0b922776eccb"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-smoke",
+  "$comment": "A synthetic case used only for testing and for the baseline comparison. It is labelled synthetic everywhere and is not a formal test case.",
+  "question": "Compare the response between the three treatments and report the group medians, the between-group test and a distribution figure.",
+  "data": "data_smoke.csv",
+  "output_contract": {
+    "case_id": "identifier of this case",
+    "n_rows": "number of rows read",
+    "median_response": "median of the response over all analysed rows",
+    "p_value": "p value of the between-group comparison",
+    "figure": "rendered figure files",
+    "caption": "the figure caption"
+  }
+}

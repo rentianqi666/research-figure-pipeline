@@ -1,0 +1,21 @@
+{
+  "$comment": "Blank case skeleton. Copy next to your data file and fill in the parts that apply. Only case_id and one data path are required; everything else the pipeline can infer, but supplying it makes the result sharper.",
+  "case_id": "replace-with-a-stable-identifier",
+  "question": "State the scientific question in one sentence: what should the figure show, about which measure, compared across what?",
+  "data": "replace-with-your-file.csv",
+  "$data_note": "Relative to this file. .csv/.tsv/.txt/.dat, .xlsx/.xls, .json/.jsonl and .db/.sqlite are supported. A sibling .names dictionary is picked up automatically.",
+  "output_contract": {
+    "case_id": "identifier of this case",
+    "n_rows": "number of rows read",
+    "figure": "rendered figure files",
+    "caption": "the figure caption",
+    "$note": "Add one key per value the evaluator expects. Keys are resolved against computed values; anything unmatched is left null and reported in output_contract_unresolved."
+  },
+  "$export_note": "Optional export hints; --journal on the command line wins over these.",
+  "export": {
+    "journal": "single_column_a4",
+    "width_mm": 89,
+    "dpi": 300
+  },
+  "$constraints_note": "Optional free text. The pipeline records it in the result but does not act on it; constraints that matter must be expressed through the export block."
+}

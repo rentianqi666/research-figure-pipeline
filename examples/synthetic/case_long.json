@@ -1,0 +1,13 @@
+{
+  "case_id": "synthetic-long-cjk",
+  "$comment": "Synthetic robustness case: long format, Chinese headers, a datetime column, missing values, one duplicate row, and a group with only two observations. Used to show what the pipeline does when a case is awkward - it reports, it does not repair.",
+  "question": "浓度随时间的变化趋势如何？不同处理组之间的浓度是否存在差异？",
+  "data": "data_long.csv",
+  "output_contract": {
+    "case_id": "identifier of this case",
+    "n_rows": "number of rows read",
+    "slope": "trend slope of concentration against time",
+    "p_value": "p value of the group comparison",
+    "figure": "rendered figure files"
+  }
+}

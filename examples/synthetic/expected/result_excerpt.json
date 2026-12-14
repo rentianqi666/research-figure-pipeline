@@ -1,0 +1,122 @@
+{
+  "case_id": "synthetic-smoke",
+  "pipeline_version": "1.0.0",
+  "status": "success",
+  "status_reason": null,
+  "question": "Compare the response between the three treatments and report the group medians, the between-group test and a distribution figure.",
+  "output_contract_fields": {
+    "case_id": "synthetic-smoke",
+    "n_rows": 90,
+    "median_response": 11.788499999999999,
+    "p_value": 3.4892797415517377e-15,
+    "figure": [
+      {
+        "all": [
+          "figures\\fig1.svg",
+          "figures\\fig1.png",
+          "figures\\fig1_caption.md",
+          "figures\\fig1_data.csv"
+        ],
+        "svg": "C:\\Users\\22628\\AppData\\Local\\Temp\\vizexp\\figures\\fig1.svg",
+        "png": "C:\\Users\\22628\\AppData\\Local\\Temp\\vizexp\\figures\\fig1.png",
+        "caption": "C:\\Users\\22628\\AppData\\Local\\Temp\\vizexp\\figures\\fig1_caption.md",
+        "caption_text": "(A) Distribution of response (mg/L) across 3 groups (box: median and interquartile range; whiskers: 1.5 x IQR; points: individual observations; horizontal bar in each box: median) n = 90. x-axis: treatment; y-axis: response (mg/L). one-way ANOVA, F(2, 87) = 50.006, p < 0.001, eta-squared = 0.535; first pairwise comparison (control vs low-dose): Welch two-sample t-test, p < 0.001, Hedges g = 0.98; multiple comparisons adjusted with Holm-Bonferroni over 3 pairwise comparisons; Brown-Forsythe, p = 0.304. Export: SVG + PNG at 300 dpi, 89 mm canvas (Generic report, single column (A4 usable width)). Source: data_smoke.csv. Figure id: fig1.",
+        "data": "C:\\Users\\22628\\AppData\\Local\\Temp\\vizexp\\figures\\fig1_data.csv",
+        "data_file": "figures\\fig1_data.csv"
+      }
+    ],
+    "caption": "(A) Distribution of response (mg/L) across 3 groups (box: median and interquartile range; whiskers: 1.5 x IQR; points: individual observations; horizontal bar in each box: median) n = 90. x-axis: treatment; y-axis: response (mg/L). one-way ANOVA, F(2, 87) = 50.006, p < 0.001, eta-squared = 0.535; first pairwise comparison (control vs low-dose): Welch two-sample t-test, p < 0.001, Hedges g = 0.98; multiple comparisons adjusted with Holm-Bonferroni over 3 pairwise comparisons; Brown-Forsythe, p = 0.304. Export: SVG + PNG at 300 dpi, 89 mm canvas (Generic report, single column (A4 usable width)). Source: data_smoke.csv. Figure id: fig1."
+  },
+  "checks_summary": {
+    "n_checks": 26,
+    "pass": 26,
+    "warn": 0,
+    "fail": 0,
+    "ok": true,
+    "failed_ids": [],
+    "warned_ids": []
+  },
+  "figure_example": {
+    "figure_id": "fig1",
+    "panel_label": "A",
+    "chart_type": "box_strip",
+    "canvas": {
+      "width_mm": 89.0,
+      "height_mm": 70.0,
+      "dpi": 300,
+      "spec_label": "Generic report, single column (A4 usable width)"
+    },
+    "rationale": "A box plot with the individual observations overlaid answers a group comparison: the box shows median and interquartile range, the whiskers the 1.5xIQR extent, and the jittered points the actual sample so a small or skewed group cannot be hidden behind two summary numbers.",
+    "rejected_alternatives": [
+      {
+        "chart": "bar chart of means with error bars",
+        "why": "it would discard the distribution behind each mean and invite the reader to see a difference that the spread does not support"
+      },
+      {
+        "chart": "pie chart",
+        "why": "a continuous measure does not form parts of a whole"
+      }
+    ],
+    "data_used": {
+      "grouping": "treatment",
+      "measure": "response (mg/L)",
+      "n_rows": 90,
+      "n_plotted": 90
+    },
+    "files": [
+      "figures\\fig1.svg",
+      "figures\\fig1.png",
+      "figures\\fig1_caption.md",
+      "figures\\fig1_data.csv"
+    ],
+    "caption_excerpt": "(A) Distribution of response (mg/L) across 3 groups (box: median and interquartile range; whiskers: 1.5 x IQR; points: individual observations; horizontal bar in each box: median) n = 90. x-axis: treatment; y-axis: response (mg/L). one-way ANOVA, F(2, 87) = 50.006, p < 0.001, eta-squared = 0.535; first pairwise comparison (control vs low-dose): Welch two-sample t-test, p < 0.001, Hedges g = 0.98; multiple comparisons adjusted with Holm-Bonferroni over 3 pairwise comparisons; Brown-Forsythe, p = 0.304. Export: SVG + PNG at 300 dpi, 89 mm canvas (Generic report, single column (A4 usable width)). Source: data_smoke.csv. Figure id: fig1."
+  },
+  "decisions": [
+    {
+      "topic": "intent",
+      "decision": "comparison",
+      "why": "question keywords",
+      "evidence": [
+        {
+          "intent": "comparison",
+          "score": 4,
+          "matched": [
+            "compare",
+            "treatment",
+            "group",
+            "between"
+          ]
+        },
+        {
+          "intent": "distribution",
+          "score": 1,
+          "matched": [
+            "distribution"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "primary_measure",
+      "decision": "response (mg/L)",
+      "why": "outcome-like column name",
+      "evidence": {
+        "unit": "mg/L",
+        "n": 90
+      }
+    },
+    {
+      "topic": "grouping",
+      "decision": "treatment",
+      "why": "3 distinct levels, usable as a categorical axis",
+      "evidence": {
+        "levels": [
+          "control",
+          "low-dose",
+          "high-dose"
+        ]
+      }
+    }
+  ],
+  "note": "EXAMPLE OUTPUT from examples/synthetic/case_smoke.json (synthetic data). Trimmed to the fields that illustrate the result shape; the untrimmed document is what the pipeline writes."
+}

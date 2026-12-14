@@ -1,0 +1,130 @@
+{
+  "$comment": "Chart selection rules. Ordered: the first rule whose data_shape and intent match wins. Every rule names the encodings it uses and the alternatives it rejects, with the reason - the rejection reason is what the figure caption and result.json record, so a reviewer can see why this chart and not another.",
+  "version": "1.0",
+  "intents": {
+    "distribution": {
+      "keywords_en": ["distribution", "spread", "variance", "histogram", "density", "range", "dispersion", "normality"],
+      "keywords_zh": ["分布", "离散", "方差", "直方图", "密度", "范围", "正态"]
+    },
+    "comparison": {
+      "keywords_en": ["compare", "comparison", "difference", "group", "between", "higher", "lower", "effect", "treatment", "versus", "vs"],
+      "keywords_zh": ["比较", "差异", "组间", "分组", "更高", "更低", "效应", "处理", "对照"]
+    },
+    "relationship": {
+      "keywords_en": ["relationship", "correlation", "association", "predict", "regression", "depend", "influence", "driver"],
+      "keywords_zh": ["相关", "关系", "回归", "预测", "影响", "驱动", "关联"]
+    },
+    "trend": {
+      "keywords_en": ["trend", "over time", "time series", "temporal", "yearly", "monthly", "growth", "trajectory", "change over"],
+      "keywords_zh": ["趋势", "随时间", "时序", "年际", "月", "增长", "轨迹", "变化"]
+    },
+    "composition": {
+      "keywords_en": ["composition", "share", "proportion", "percentage", "breakdown", "contribution", "fraction"],
+      "keywords_zh": ["构成", "占比", "比例", "份额", "贡献", "分解"]
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "when": {"intent": "distribution", "n_continuous": [1, 1], "n_categorical": [0, 0]},
+      "chart": "histogram",
+      "encodings": {"x": "value", "y": "count", "color": "single-series"},
+      "also_plot": ["median line", "mean line", "n annotation"],
+      "reject": [
+        {"chart": "pie", "why": "a pie encodes a continuous variable's distribution as angles of arbitrary bins, adding no information over a histogram"},
+        {"chart": "bar of means", "why": "a single-variable distribution has no group to compare, so a mean bar would discard the spread that is the point of the question"}
+      ]
+    },
+    {
+      "id": "R02",
+      "when": {"intent": "comparison", "n_continuous": [1, 1], "n_categorical": [1, 1], "n_levels": [2, 8]},
+      "chart": "box_strip",
+      "encodings": {"x": "category", "y": "value", "color": "category", "shape": "category (redundant)"},
+      "also_plot": ["individual observations jittered", "mean +/- SD marker", "group n labels"],
+      "reject": [
+        {"chart": "bar with error bars", "why": "a bar hides the distribution behind two numbers; with n small and groups skewed it can show a difference that does not exist"},
+        {"chart": "pie", "why": "group means are not parts of a whole"}
+      ]
+    },
+    {
+      "id": "R03",
+      "when": {"intent": "comparison", "n_continuous": [1, 1], "n_categorical": [1, 1], "n_levels": [9, 12]},
+      "chart": "horizontal_bar_sorted",
+      "encodings": {"y": "category (sorted by value)", "x": "median or mean", "color": "single-series"},
+      "also_plot": ["n per bar", "error bars with explicit definition"],
+      "reject": [
+        {"chart": "vertical bar", "why": "long category labels collide at single-column width; rotating them by 45 degrees is less readable than horizontal bars"},
+        {"chart": "box_strip", "why": "above about eight groups, overlaid points become unreadable at print size"}
+      ]
+    },
+    {
+      "id": "R04",
+      "when": {"intent": "relationship", "n_continuous": [2, 2], "n_categorical": [0, 1]},
+      "chart": "scatter_fit",
+      "encodings": {"x": "predictor", "y": "response", "color": "group (if present)", "shape": "group (if present)"},
+      "also_plot": ["OLS line with 95% CI band", "Pearson r and p", "n", "axis units"],
+      "reject": [
+        {"chart": "dual-axis line chart", "why": "two different quantities on two y axes invite a correlation that the data does not establish"},
+        {"chart": "heatmap", "why": "a heatmap of two continuous variables discards the pairwise structure that a scatter shows directly"}
+      ]
+    },
+    {
+      "id": "R05",
+      "when": {"intent": "trend", "n_continuous": [1, 2], "has_datetime": true},
+      "chart": "line_time",
+      "encodings": {"x": "time", "y": "value", "color": "group (if present)", "linestyle": "group (redundant)"},
+      "also_plot": ["markers at observations", "gap breaks at missing timestamps", "no interpolation across gaps"],
+      "reject": [
+        {"chart": "grouped vertical bars", "why": "bars imply discrete categories and hide the continuity between adjacent timestamps"},
+        {"chart": "dual-axis", "why": "a second y axis without an explicit shared scale implies comparability that is not in the data"}
+      ]
+    },
+    {
+      "id": "R06",
+      "when": {"intent": "composition", "n_categorical": [1, 2], "n_levels": [2, 6]},
+      "chart": "stacked_bar_100",
+      "encodings": {"x": "group", "y": "share of 100%", "color": "category", "hatch": "category (redundant)"},
+      "also_plot": ["absolute counts in the legend or labels", "the denominator n"],
+      "reject": [
+        {"chart": "pie", "why": "angle judgements are less accurate than length judgements; with more than three slices a pie is measurably worse than a stacked bar"},
+        {"chart": "donut", "why": "same problem as a pie, with less area to encode the data"}
+      ]
+    },
+    {
+      "id": "R07",
+      "when": {"n_levels": [2, 6], "composition_and_counts": true},
+      "chart": "bar_counts",
+      "encodings": {"x": "category", "y": "count", "color": "single-series"},
+      "also_plot": ["percentage of total", "n"],
+      "reject": [{"chart": "pie", "why": "counts are a length judgement; a pie converts them into angles and adds no information"}]
+    },
+    {
+      "id": "R08",
+      "when": {"n_continuous": [3, 40], "intent": "correlation_matrix"},
+      "chart": "corr_heatmap",
+      "encodings": {"x": "variable", "y": "variable", "color": "Pearson r (diverging, -1..1)"},
+      "also_plot": ["r value in every cell", "colour bar with fixed limits -1..1", "n", "significance markers"],
+      "reject": [
+        {"chart": "scatter matrix at single-column width", "why": "at 89 mm a scatter matrix of more than six variables renders every panel below the 5 pt font floor"}
+      ]
+    },
+    {
+      "id": "R09",
+      "when": {"n_continuous": [2, 8], "intent": "relationship", "n_groups": [2, 6]},
+      "chart": "scatter_fit_faceted",
+      "encodings": {"x": "predictor", "y": "response", "color": "group", "shape": "group"},
+      "also_plot": ["per-group slope", "per-group r", "shared axis limits across panels"],
+      "reject": [
+        {"chart": "single panel with all groups", "why": "overplotting past a few groups hides the within-group trend, which is the quantity being compared"}
+      ]
+    }
+  ],
+  "guards": [
+    {"id": "G01", "check": "levels > max_categories_before_faceting", "action": "facet or aggregate only with explicit user consent; never silently merge categories into 'Other'", "severity": "warn"},
+    {"id": "G02", "check": "zero variance column", "action": "drop from analysis with an explicit note; never divide by its SD", "severity": "warn"},
+    {"id": "G03", "check": "n < 3 in a group", "action": "do not report a t-test, do not draw a box; show the raw points and mark the group as insufficient", "severity": "error"},
+    {"id": "G04", "check": "missing > 30% in the analysed column", "action": "still plot, but mark completeness and add a missingness note to the caption", "severity": "warn"},
+    {"id": "G05", "check": "axis would start above zero for a bar chart", "action": "refuse to truncate a bar axis; use a point/box chart instead", "severity": "error"},
+    {"id": "G06", "check": "log scale requested", "action": "only if all values are positive; label the axis as log10 with the actual tick values", "severity": "warn"}
+  ]
+}

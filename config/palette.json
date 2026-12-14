@@ -1,0 +1,28 @@
+{
+  "$comment": "Categorical palette (Okabe-Ito, colour-vision-deficiency safe) plus redundant encodings. Colour is never the only channel: every series also carries a hatch pattern, a marker shape, or a line dash pattern, so the figure survives grayscale printing. Luminance values are relative luminance Y from sRGB (WCAG formula) and are what checks.py verifies.",
+  "version": "1.0",
+  "categorical": [
+    {"name": "vermillion",  "hex": "#D55E00", "luminance": 0.199, "marker": "o", "hatch": "//",   "linestyle": "-",   "pattern": "solid"},
+    {"name": "blue",        "hex": "#0072B2", "luminance": 0.135, "marker": "s", "hatch": "\\\\\\\\", "linestyle": "--",  "pattern": "outline"},
+    {"name": "bluish_green","hex": "#009E73", "luminance": 0.269, "marker": "^", "hatch": "xx",   "linestyle": "-.",  "pattern": "cross"},
+    {"name": "orange",      "hex": "#E69F00", "luminance": 0.432, "marker": "D", "hatch": "..",   "linestyle": ":",   "pattern": "dots"},
+    {"name": "sky_blue",    "hex": "#56B4E9", "luminance": 0.417, "marker": "v", "hatch": "||",   "linestyle": "-",   "pattern": "stripes"},
+    {"name": "reddish_purple","hex": "#CC79A7","luminance": 0.292, "marker": "P", "hatch": "++",   "linestyle": "--",  "pattern": "crosses"},
+    {"name": "yellow",      "hex": "#F0E442", "luminance": 0.783, "marker": "X", "hatch": "oo",   "linestyle": "-.",  "pattern": "circles"},
+    {"name": "grey",        "hex": "#666666", "luminance": 0.137, "marker": "*", "hatch": "**",   "linestyle": ":",   "pattern": "stars"}
+  ],
+  "sequential": ["#F7FBFF", "#DEEBF7", "#C6DBEF", "#9ECAE1", "#6BAED6", "#4292C6", "#2171B5", "#08519C", "#08306B"],
+  "diverging": ["#2166AC", "#67A9CF", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#EF8A62", "#B2182B"],
+  "grayscale_safe_order": ["vermillion", "blue", "bluish_green", "grey", "orange", "reddish_purple", "sky_blue", "yellow"],
+  "thresholds": {
+    "min_luminance_delta_grayscale": 0.06,
+    "min_delta_e_cvd": 12.0,
+    "max_categories_single_panel": 8,
+    "max_categories_before_faceting": 12
+  },
+  "notes": [
+    "Yellow has the highest luminance and is therefore reserved for fills/backgrounds, never for thin lines on white.",
+    "The order in grayscale_safe_order maximises the minimum luminance gap between the first four series, which is the usual number of groups in a single-panel comparison.",
+    "Hatches are applied to every filled mark by default; checks.py records the hatch of each series in result.json so a reader can confirm the redundant encoding exists."
+  ]
+}
