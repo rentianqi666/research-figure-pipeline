@@ -81,6 +81,8 @@ python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
 
 提交包根目录：`SKILL.md`（含合法 name/description frontmatter）、`SUBMISSION.md`、`README.md`、`GITHUB_URL.txt`、`MANIFEST.json`、`config/`、`references/`、`scripts/`、`examples/`、`templates/`。全部为 UTF-8 文本，无软链，无二进制文档，不含任何账号凭证或 API Key。
 
+**公开仓库**：<https://github.com/rentianqi666/research-figure-pipeline> —— 与本提交包同一份内容（48 个文件、同一 commit 树），未登录可直接打开；作品入口是仓库根目录的 `SKILL.md`。
+
 ## 5. 已知边界（不夸大）
 
 - 不支持地理图、网络图、交互图；版本 1.0 的图型限于 9 类（直方图、箱线+散点、纵向/横向柱、散点+拟合、时间序列、100% 堆叠、相关热图）。
