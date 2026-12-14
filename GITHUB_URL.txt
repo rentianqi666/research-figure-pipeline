@@ -1,13 +1,2 @@
-No public GitHub repository is provided for this submission.
-
-The complete work is inside this submission package (SKILL.md, scripts/, config/,
-references/, examples/, templates/), and it is self-contained: every script the skill runs
-is here, every rule table is here, and the examples regenerate their own data.
-
-The link is left out rather than pointed at a placeholder, because the challenge rules
-award the bonus only when the link opens for an anonymous reader. A fabricated or private
-URL would be worth nothing and would misrepresent the submission.
-
-If a public mirror is wanted later, publish this directory verbatim; nothing in it refers to
-a machine-specific path. The one thing to preserve is the relative layout: `scripts/` and
-`config/` are resolved from the skill root.
+https://github.com/rentianqi666/research-figure-pipeline
+SKILL.md
