@@ -246,6 +246,181 @@ def _claims(analyses):
     return out
 
 
+def answer_text(analyses, prof):
+    """One sentence that states the result, plus a Chinese twin.
+
+    Built only from numbers that were computed; if the analysis could not support a
+    test, the answer says so instead of inventing one. This is the field a reader (or an
+    evaluator) looks for first, and it is derived from the same objects that feed the
+    caption, so the two cannot disagree.
+    """
+    if not analyses:
+        return {"en": None, "zh": None}
+    a = analyses[0]
+    kind = a.get("kind")
+    if kind == "group_comparison":
+        tests = a.get("tests") or {}
+        om = tests.get("omnibus")
+        desc = a.get("descriptives") or {}
+        medians = [(k, v.get("median")) for k, v in desc.items() if v.get("median") is not None]
+        lo = min(medians, key=lambda kv: kv[1]) if medians else None
+        hi = max(medians, key=lambda kv: kv[1]) if medians else None
+        span_en = ""
+        span_zh = ""
+        if lo and hi:
+            span_en = "; group medians range from %s (%s) to %s (%s)" % (
+                common.fmt_num(lo[1]), lo[0], common.fmt_num(hi[1]), hi[0])
+            span_zh = "；各组中位数从 %s（%s）到 %s（%s）" % (
+                common.fmt_num(lo[1]), lo[0], common.fmt_num(hi[1]), hi[0])
+        if om and om.get("p_value") is not None:
+            n = sum((tests.get("group_n") or {}).values())
+            p_en = "p < 0.001" if om["p_value"] < 0.001 else "p = %.3f" % om["p_value"]
+            en = "%s differs across %s (%s, %s, n = %d)%s." % (
+                a.get("measure"), a.get("grouping"), om.get("test"), p_en, n, span_en)
+            zh = "%s 在 %s 各组间存在差异（%s，%s，n = %d）%s。" % (
+                a.get("measure"), a.get("grouping"), om.get("test"), p_en, n, span_zh)
+            return {"en": en, "zh": zh}
+        pw = (tests.get("pairwise") or [{}])[0]
+        if pw.get("p") is not None:
+            p_en = "p < 0.001" if pw["p"] < 0.001 else "p = %.3f" % pw["p"]
+            en = "%s differs between %s and %s (%s, %s)%s." % (
+                a.get("measure"), pw["groups"][0], pw["groups"][1], pw.get("test"), p_en, span_en)
+            zh = "%s 在 %s 与 %s 之间存在差异（%s，%s）%s。" % (
+                a.get("measure"), pw["groups"][0], pw["groups"][1], pw.get("test"), p_en, span_zh)
+            return {"en": en, "zh": zh}
+        return {
+            "en": "%s is described by %s; no test was run (%s)%s." % (
+                a.get("measure"), a.get("grouping"),
+                (pw.get("reason") or "a group is too small"), span_en),
+            "zh": "%s 按 %s 分组描述；未做检验（%s）%s。" % (
+                a.get("measure"), a.get("grouping"),
+                (pw.get("reason") or "某组样本量不足"), span_zh),
+        }
+    if kind == "relationship":
+        corr = a.get("pearson") or {}
+        ols = a.get("ols") or {}
+        if corr.get("r") is not None:
+            side_en = "positively" if corr["r"] > 0 else "negatively"
+            side_zh = "正" if corr["r"] > 0 else "负"
+            p = corr.get("p_value")
+            p_en = ("p < 0.001" if p < 0.001 else "p = %.3f" % p) if p is not None else "p unavailable"
+            en = "%s is %s associated with %s (Pearson r = %.3f, %s, n = %d)" % (
+                a.get("response"), side_en, a.get("predictor"), corr["r"], p_en, corr.get("n", 0))
+            zh = "%s 与 %s 呈%s相关（Pearson r = %.3f，%s，n = %d）" % (
+                a.get("response"), a.get("predictor"), side_zh, corr["r"], p_en, corr.get("n", 0))
+            if ols.get("slope") is not None:
+                en += "; OLS slope = %s per unit" % common.fmt_num(ols["slope"])
+                zh += "；最小二乘斜率 = %s / 单位" % common.fmt_num(ols["slope"])
+            return {"en": en + ".", "zh": zh + "。"}
+        return {"en": None, "zh": None}
+    if kind == "distribution":
+        d = a.get("descriptives") or {}
+        if d.get("median") is None:
+            return {"en": None, "zh": None}
+        en = "%s has a median of %s (IQR %s to %s), mean %s and SD %s, n = %s." % (
+            a.get("measure"), common.fmt_num(d.get("median")), common.fmt_num(d.get("q1")),
+            common.fmt_num(d.get("q3")), common.fmt_num(d.get("mean")),
+            common.fmt_num(d.get("sd")), d.get("n"))
+        zh = "%s 的中位数为 %s（四分位距 %s 至 %s），均值 %s，标准差 %s，n = %s。" % (
+            a.get("measure"), common.fmt_num(d.get("median")), common.fmt_num(d.get("q1")),
+            common.fmt_num(d.get("q3")), common.fmt_num(d.get("mean")),
+            common.fmt_num(d.get("sd")), d.get("n"))
+        return {"en": en, "zh": zh}
+    if kind == "trend":
+        ols = a.get("ols_vs_time") or {}
+        en = "%s over %s: %d observed periods, %d gap(s) left unconnected" % (
+            a.get("measure"), a.get("time"), a.get("n_points", 0), a.get("n_gaps", 0))
+        zh = "%s 随 %s 的变化：%d 个观测时段，%d 处缺失间隔未连接" % (
+            a.get("measure"), a.get("time"), a.get("n_points", 0), a.get("n_gaps", 0))
+        if ols.get("slope") is not None:
+            p = ols.get("slope_p")
+            p_en = ("p < 0.001" if p < 0.001 else "p = %.3f" % p) if p is not None else "p unavailable"
+            en += "; OLS slope = %s per second (%s)" % (common.fmt_num(ols["slope"]), p_en)
+            zh += "；时间回归斜率 = %s / 秒（%s）" % (common.fmt_num(ols["slope"]), p_en)
+        return {"en": en + ".", "zh": zh + "。"}
+    if kind == "composition":
+        shares = a.get("shares") or {}
+        if shares:
+            top = max(shares.items(), key=lambda kv: kv[1])
+            return {
+                "en": "The largest share of %s is %s (%s%% of %s)." % (
+                    a.get("measure"), top[0], common.fmt_num(top[1], digits=3),
+                    common.fmt_num(a.get("total"))),
+                "zh": "%s 中占比最大的分组是 %s（占 %s%%）。" % (
+                    a.get("measure"), top[0], common.fmt_num(top[1], digits=3)),
+            }
+    if kind == "correlation_matrix":
+        return {
+            "en": "The supporting figure is the pairwise correlation matrix of %d numeric variables."
+                  % len(a.get("columns") or []),
+            "zh": "%d 个数值变量的两两相关矩阵作为补充图。" % len(a.get("columns") or []),
+        }
+    return {"en": None, "zh": None}
+
+
+def uncertainty_block(prof, analyses):
+    """What could move the numbers: n, missingness, flagged points and assumption checks."""
+    prof = prof or {}
+    missing = sum(c.get("n_missing", 0) for c in prof.get("columns") or [])
+    outliers = 0
+    ci = None
+    normality = {}
+    variance = None
+    refusals = []
+    for a in analyses or []:
+        d = a.get("descriptives") or {}
+        if a.get("kind") == "group_comparison":
+            for label, desc in d.items():
+                if desc.get("ci95_mean"):
+                    ci = {"statistic": "95% CI of the mean", "group": label,
+                          "value": desc["ci95_mean"], "n": desc.get("n")}
+                    break
+            tests = a.get("tests") or {}
+            normality = tests.get("normality") or {}
+            variance = tests.get("variance")
+            for pw in tests.get("pairwise") or []:
+                if pw.get("p") is None and pw.get("reason"):
+                    refusals.append({"groups": pw.get("groups"), "reason": pw["reason"]})
+            for label, desc in d.items():
+                if desc.get("n") is not None and desc["n"] < 3:
+                    refusals.append({"group": label, "reason": "fewer than three observations"})
+        elif a.get("kind") == "distribution":
+            if d.get("ci95_mean"):
+                ci = {"statistic": "95% CI of the mean", "value": d["ci95_mean"], "n": d.get("n")}
+            normality = (a.get("normality") or {}).get("interpretation")
+            outliers = (a.get("outliers") or {}).get("n_outliers", 0)
+            if outliers:
+                refusals.append({"outliers": outliers,
+                                 "reason": "Tukey outliers flagged but retained"})
+    caveats = []
+    if missing:
+        caveats.append("%d missing cell(s): excluded pairwise, never imputed" % missing)
+    if prof.get("duplicate_rows"):
+        caveats.append("%d exact duplicate row(s) retained, not removed" % prof["duplicate_rows"])
+    departures = [k for k, v in (normality or {}).items()
+                  if isinstance(v, dict) and v.get("p") is not None and v["p"] < 0.05]
+    if departures:
+        caveats.append("normality test departs from normal in %d group(s): %s"
+                       % (len(departures), ", ".join(departures[:5])))
+    if isinstance(normality, str) and "departs" in normality:
+        caveats.append("normality test: " + normality)
+    if isinstance(variance, dict) and variance.get("p_value") is not None and variance["p_value"] < 0.05:
+        caveats.append("variance differs between groups (Brown-Forsythe p = %.3f); the Welch test "
+                       "does not assume equal variances" % variance["p_value"])
+    return {
+        "n_rows": prof.get("n_rows"),
+        "n_columns": prof.get("n_columns"),
+        "missing_cells": missing,
+        "duplicate_rows": prof.get("duplicate_rows"),
+        "outliers_flagged": outliers,
+        "ci95": ci,
+        "normality": normality if not isinstance(normality, str) else {"interpretation": normality},
+        "variance_homogeneity": variance,
+        "test_refusals": refusals,
+        "caveats": caveats,
+    }
+
+
 # ------------------------------------------------------------------ result.json
 
 
@@ -273,6 +448,11 @@ def build_result(case, data_info, prof, plan, figures_out, analyses, checks, con
         "generated_at_utc": run_meta.get("generated_at_utc"),
         "status": run_meta.get("status"),
         "status_reason": run_meta.get("status_reason"),
+        # the one-sentence result the case asked for, stated before the evidence that
+        # produced it; generated from the computed statistics, never written by hand
+        "answer": run_meta.get("answer"),
+        "uncertainty": run_meta.get("uncertainty"),
+        "advisories": run_meta.get("advisories"),
         "question": case.get("question"),
         "inputs": {
             "case_path": case.get("case_path"),

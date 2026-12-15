@@ -466,17 +466,6 @@ def main(argv=None):
         ctx.say("error", "unhandled", error=repr(exc), trace=traceback.format_exc()[-2000:])
         ctx.limitations.append("Unhandled error: %r" % (exc,))
 
-    if status == "success":
-        failing = [c for f in figures_out for c in (f.get("_checks") or []) if c["status"] == checks_mod.FAIL]
-        warning = [c for f in figures_out for c in (f.get("_checks") or []) if c["status"] == checks_mod.WARN]
-        if not figures_out and not ctx.args.no_render:
-            status, reason = "partial", "no figure could be planned from this table"
-        elif failing:
-            status, reason = "partial", "%d check(s) failed: %s" % (
-                len(failing), ", ".join(sorted({c["id"] for c in failing})))
-        elif warning:
-            status, reason = "partial", "%d check(s) raised a warning; see checks.results" % len(warning)
-
     # global checks
     all_checks = []
     for f in figures_out:
@@ -510,6 +499,35 @@ def main(argv=None):
             "unresolved": [r["field"] for r in resolutions if not r["resolved"]],
         }
 
+    # Status semantics. A warning is an advisory: the figure was produced, it passed every
+    # hard check, and the warning says something true about the data that the reader should
+    # know (duplicate rows kept, missing cells, a group too small to test). `partial` is
+    # reserved for an output that is actually incomplete: no figure, a failed check, or a
+    # contract field nothing could be computed for. Advisories are listed either way.
+    advisories = []
+    for f in figures_out:
+        for c in f.get("_checks") or []:
+            if c["status"] == checks_mod.WARN:
+                advisories.append({"id": c["id"], "dimension": c["dimension"],
+                                   "message": c["message"], "value": c.get("value"),
+                                   "threshold": c.get("threshold"), "figure": f.get("figure_id")})
+    for c in all_checks:
+        if c["status"] == checks_mod.WARN and c["id"].startswith("data.") and not any(
+                a["id"] == c["id"] for a in advisories):
+            advisories.append({"id": c["id"], "dimension": c["dimension"],
+                               "message": c["message"], "value": c.get("value"),
+                               "threshold": c.get("threshold"), "figure": None})
+    if status == "success":
+        failing = [c for c in all_checks if c["status"] == checks_mod.FAIL]
+        if not figures_out and not ctx.args.no_render:
+            status, reason = "partial", "no figure could be planned from this table"
+        elif failing:
+            status, reason = "partial", "%d check(s) failed: %s" % (
+                len(failing), ", ".join(sorted({c["id"] for c in failing})))
+        elif contract_info.get("unresolved"):
+            status, reason = "partial", "%d output-contract field(s) could not be resolved: %s" % (
+                len(contract_info["unresolved"]), ", ".join(contract_info["unresolved"][:6]))
+
     generated = started.isoformat().replace("+00:00", "Z")
     run_meta = {
         "generated_at_utc": generated,
@@ -522,6 +540,9 @@ def main(argv=None):
                        for n in sorted(os.listdir(_HERE)) if n.endswith(".py")],
         "changes": ctx.changes,
         "limitations": ctx.limitations,
+        "advisories": advisories,
+        "answer": report_mod.answer_text(analyses, prof),
+        "uncertainty": report_mod.uncertainty_block(prof, analyses),
         "artifacts": {},
         "argv": sys.argv[1:],
     }

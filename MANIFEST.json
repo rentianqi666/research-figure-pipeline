@@ -3,7 +3,7 @@
   "root": ".",
   "n_files": 47,
   "n_text_files": 47,
-  "total_text_bytes": 426983,
+  "total_text_bytes": 439304,
   "limits": {
     "max_files": 50,
     "max_file_bytes": 512000,
@@ -25,9 +25,9 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 9951,
+      "bytes": 10459,
       "text": true,
-      "sha256": "ea9825021ba803e9cfe2b66e611b914a4168270cd4fc089460fc1430355ab5dc"
+      "sha256": "18c10e5140094e9d6c23964ed3e579749fd474d978c9ea457b39fbce530f93ba"
     },
     {
       "path": "SUBMISSION.md",
@@ -55,9 +55,9 @@
     },
     {
       "path": "examples/synthetic/README.md",
-      "bytes": 2659,
+      "bytes": 2727,
       "text": true,
-      "sha256": "960d327b6a2304b8fb581ee4f776d64204c0870a0153b3c5df50412f31d12f87"
+      "sha256": "6b07e26f0c30aa67135b04b8303724e096aaf137bade4c2bb070058100b06f29"
     },
     {
       "path": "examples/synthetic/baseline_naive.py",
@@ -163,9 +163,9 @@
     },
     {
       "path": "references/RESULT_SCHEMA.md",
-      "bytes": 4717,
+      "bytes": 5178,
       "text": true,
-      "sha256": "53f05c16ce2fc2f5fd9d2a72a0482fd973a1aa2088a40a297d20ecd9ae3b6b75"
+      "sha256": "fe35ffae5e8da9bee2f057148a920bd2b50a1a42b0e0b6978689941edeb9354a"
     },
     {
       "path": "references/SELF_CHECK.md",
@@ -247,15 +247,15 @@
     },
     {
       "path": "scripts/report.py",
-      "bytes": 21726,
+      "bytes": 31607,
       "text": true,
-      "sha256": "5bb6f0d67505d7a410dfbb4e0c8a8dca6b9513a723061964d703ed0344485912"
+      "sha256": "f6ccf8730737690dc23ddec6c04905c32cb77fdf8c80fb36e99cf855243c675a"
     },
     {
       "path": "scripts/select.py",
-      "bytes": 39312,
+      "bytes": 39337,
       "text": true,
-      "sha256": "59d1fa694a1312cbc6250fc81b6043a8a65a3077c25f89642c9cd63311521442"
+      "sha256": "8778baf87e20163f2272e3c61f798e8bb1ec3b9b1b8d8e04a9168245c7710f76"
     },
     {
       "path": "scripts/selftest.py",
@@ -271,9 +271,9 @@
     },
     {
       "path": "scripts/viz_pipeline.py",
-      "bytes": 26248,
+      "bytes": 27626,
       "text": true,
-      "sha256": "1c1c3f1cacf732303be97aef4f92c41c03cdfd3ed860f2ed0ce14f6d0a60c231"
+      "sha256": "be3e5d31b4fd62b81547b2ec38ab9af721674996d68dd80f3d060857436877e1"
     },
     {
       "path": "scripts/xlsread.py",

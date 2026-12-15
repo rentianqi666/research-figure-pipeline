@@ -10,8 +10,11 @@ cannot disagree. Fields are listed in the order they appear.
 | `case_id` | string | echoed from the case, or the input directory name when the case has none |
 | `pipeline_version` | string | version of the scripts that produced this |
 | `generated_at_utc` | ISO string | when the run started |
-| `status` | `success` \| `partial` \| `failed` | `partial` when a check warned or the case asked for something that could not be computed |
+| `status` | `success` \| `partial` \| `failed` | `partial` when an output is actually incomplete: no figure, a failed check, or an output-contract field nothing could be computed for. Advisory warnings do not make a run `partial` |
 | `status_reason` | string \| null | why a run is not `success` — always a concrete cause |
+| `answer` | `{en, zh}` | one-sentence result derived from the computed statistics; `null` when no analysis supports a sentence |
+| `uncertainty` | object | n, missing cells, duplicates, flagged outliers, 95 % CI, assumption checks, refused tests, caveats |
+| `advisories` | array | every warning check, with its id, value and threshold; informational, not a failure |
 | `question` | string \| null | the question as it was read |
 | `<contract field>` | any | each resolved output-contract field, flattened to the top level |
 | `output_contract_fields` | object | the same resolved values, as a map |

@@ -445,7 +445,8 @@ def _matrix_label(name, limit=20):
 
 
 def _trim_describe(st):
-    keys = ("n", "n_missing", "mean", "sd", "se", "median", "q1", "q3", "iqr", "min", "max")
+    keys = ("n", "n_missing", "mean", "sd", "se", "ci95_mean", "median", "q1", "q3", "iqr",
+            "min", "max")
     return {k: st.get(k) for k in keys if k in st}
 
 

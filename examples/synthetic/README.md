@@ -37,8 +37,9 @@ python3 compare.py
 - a figure chosen from the trend intent (the question asks 趋势), on a real date axis;
 - honest warnings for missingness and for the exact duplicate row;
 - the two-observation group refused a test rather than approximated;
-- `status: partial` is a *correct* outcome here — the warnings are the evidence that the
-  anomalies were noticed rather than smoothed over.
+- `status: success` with the anomalies listed under `advisories` — missingness and the
+  duplicate row are reported, not smoothed over; `partial` would be reserved for an output
+  that is actually incomplete.
 
 ## What the comparison measures
 
