@@ -95,6 +95,11 @@ with small, recorded steps:
    `field`, `method`). If a field genuinely cannot be computed from the given data, leave
    it `null` and say why in `result.json.limitations`; a wrong number is worse than an
    honest null.
+   Before doing that by hand, check whether the resolver already handled it: a field that
+   names a statistic *and* a group level (`median_strength_28_day`) resolves to that
+   subset's statistic, and `answer`/`result`/`conclusion` resolve to the one-sentence
+   answer. `result.json.output_contract.resolutions[].method` says how each field was
+   filled, including the filter and n used for a subset.
 2. **`result.json.checks.summary.fail`** - a failed check means the figure does not meet
    its own stated contract. Read `checks.results` for the failing id, then fix the cause
    (usually a canvas too small for the labels, or a caption missing the unit) and rerun.

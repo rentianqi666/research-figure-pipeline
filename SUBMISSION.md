@@ -81,7 +81,7 @@ python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
 
 提交包根目录：`SKILL.md`（含合法 name/description frontmatter）、`SUBMISSION.md`、`README.md`、`GITHUB_URL.txt`、`MANIFEST.json`、`config/`、`references/`、`scripts/`、`examples/`、`templates/`。全部为 UTF-8 文本，无软链，无二进制文档，不含任何账号凭证或 API Key。
 
-**公开仓库**：<https://github.com/rentianqi666/research-figure-pipeline> —— 与本提交包同一份内容（48 个文件、同一 commit 树），未登录可直接打开；作品入口是仓库根目录的 `SKILL.md`。
+**公开仓库**：<https://github.com/rentianqi666/research-figure-pipeline> —— 与本提交包同一份内容、同一 commit 树，未登录可直接打开；作品入口是仓库根目录的 `SKILL.md`。
 
 ## 5. 已知边界（不夸大）
 
@@ -98,11 +98,11 @@ python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
 | 实际效果 40 | 任务完成度 15 | `SKILL.md` 的 Run it 一节是一条命令即可完成；`scripts/viz_pipeline.py` 与根目录 `run.py` 两个入口；每次运行产出 `result.json` + `figures/*` + `REPORT.md` |
 | | 结果正确性 15 | `result.json.answer`（中英各一句，由计算值生成）；`analyses` 内保存检验名/统计量/自由度/p/效应量；`checks` 里 `data.marks_match_source` 把"画出来的数"与"重算的数"逐项对齐 |
 | | 结果完整性 5 | 每图齐备：坐标轴标目+单位、刻度、图例或色标、误差线/须线定义、n、面板编号、导出格式与 dpi；`figures/figN_caption.md` 含中英图注与元素表 |
-| | 结果可核验性 5 | `figures/figN_data.csv` 即实际绘制值；`data/analysis_table.csv` 归一化表；`logs/run.log` 分阶段时间戳；`scripts/selftest.py` 48 条断言；`MANIFEST.json` 逐文件 sha256 |
+| | 结果可核验性 5 | `figures/figN_data.csv` 即实际绘制值；`data/analysis_table.csv` 归一化表；`logs/run.log` 分阶段时间戳；`scripts/selftest.py` 54 条断言；`MANIFEST.json` 逐文件 sha256 |
 | 使用增益 25 | 质量增益 15 | `examples/synthetic/compare.py` 在同一份合成数据上对照"基线脚本 vs 本 Skill"，从产物测量 9 项属性（单位、图注、300dpi、物理宽度、第二编码通道、绘制值落盘、契约字段、自检记录、重跑一致） |
 | | 效率增益 5 | 单次调用完成规划→统计→渲染→自检→契约解析；无网络、无 matplotlib；`--no-render` 可只出统计 |
 | | 增益可验证性 5 | `compare.py` 每次现场重算并写 `compare.json`；基线脚本与数据都在包内，结论可复跑 |
-| 创新增益 15 | 新增能力 5 | 规则表驱动的图型选择（含否决理由）；**有序水平识别**（Age 14 水平不再当连续量回归）；**类码保护**（class=1/2/3 不当连续量）；灰度/色觉障碍双检；契约字段自动解析；绘制值落盘回溯 |
+| 创新增益 15 | 新增能力 5 | 规则表驱动的图型选择（含否决理由）；**有序水平识别**（Age 14 水平不再当连续量回归）；**类码保护**（class=1/2/3 不当连续量）；**子集限定契约解析**（`median_strength_28_day` → 按 Age=28 的 425 行算中位数，并在 method 里写明筛选与 n）；灰度/色觉障碍双检；绘制值落盘回溯 |
 | | 方法改进 5 | 零重依赖自研 SVG+PNG 渲染；内置 BIFF8 `.xls` 与 XLSX 读取器；`.names` 数据字典解析（含"首列为未列出的 class"对齐规则）；纯 Python 统计（Welch/ANOVA/Holm/OLS 置信带/置换检验兜底） |
 | | 创新证据 5 | `result.json.decisions` 记录每个选择与理由；`figures[].rejected_alternatives` 记录被否决的图型及原因；`checks.results` 给出实测阈值对比 |
 | 可靠体验 10 | 调用与易用性 3 | `SKILL.md` 的 Run it（含 `/skills/weekly-skill` 绝对路径与 `run.py`）；`--data/--question/--journal/--width-mm/--dpi/--no-render` 覆盖常见偏差 |

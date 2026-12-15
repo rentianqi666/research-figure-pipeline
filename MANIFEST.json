@@ -3,7 +3,7 @@
   "root": ".",
   "n_files": 48,
   "n_text_files": 48,
-  "total_text_bytes": 445170,
+  "total_text_bytes": 453454,
   "limits": {
     "max_files": 50,
     "max_file_bytes": 512000,
@@ -25,15 +25,15 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 10752,
+      "bytes": 11156,
       "text": true,
-      "sha256": "6c48b810d08167c4c87c46badfb98b656d83caf0f0c294a316c34265441002bd"
+      "sha256": "55c66083aadc790a2b0a9f93724eb585ba888bde61179c1bf9acb590e1a97f7a"
     },
     {
       "path": "SUBMISSION.md",
-      "bytes": 11503,
+      "bytes": 11595,
       "text": true,
-      "sha256": "7716e395b9ab050631947cca22129e18b26e119257aeafe1bc6214fe34df434b"
+      "sha256": "f81b6c2eceecc3eb717ab3feeafaecbde59480c74b24c872bef07c0327740683"
     },
     {
       "path": "run.py",
@@ -169,9 +169,9 @@
     },
     {
       "path": "references/RESULT_SCHEMA.md",
-      "bytes": 5178,
+      "bytes": 5972,
       "text": true,
-      "sha256": "fe35ffae5e8da9bee2f057148a920bd2b50a1a42b0e0b6978689941edeb9354a"
+      "sha256": "0146c797ddc457e6d5106fc4540ee7afb240a9f2cef3d6d0662ec8116424ea47"
     },
     {
       "path": "references/SELF_CHECK.md",
@@ -253,9 +253,9 @@
     },
     {
       "path": "scripts/report.py",
-      "bytes": 32653,
+      "bytes": 37412,
       "text": true,
-      "sha256": "a5791bc6f1f2ae815a6062d234560a1396c8f324963f255eba94870af61c0cdb"
+      "sha256": "8002ece3cd16416a7fc419cd9e906b7b9e2250310813cb5bc3b664ed6f4fdee0"
     },
     {
       "path": "scripts/select.py",
@@ -265,9 +265,9 @@
     },
     {
       "path": "scripts/selftest.py",
-      "bytes": 10875,
+      "bytes": 12969,
       "text": true,
-      "sha256": "848efb24a16680cf22b3c0d8571920facc976ee27e81c29d6df74ec0279feffc"
+      "sha256": "944291599a6422e18199dbb69238064523b3590a9ac1bffec8ac63bbd61401fd"
     },
     {
       "path": "scripts/statsx.py",
@@ -277,9 +277,9 @@
     },
     {
       "path": "scripts/viz_pipeline.py",
-      "bytes": 27626,
+      "bytes": 27767,
       "text": true,
-      "sha256": "be3e5d31b4fd62b81547b2ec38ab9af721674996d68dd80f3d060857436877e1"
+      "sha256": "12e47b18ed9d196ea8a951833824cb4d899be9b1f84d3150f8d7983fa2dbfe16"
     },
     {
       "path": "scripts/xlsread.py",

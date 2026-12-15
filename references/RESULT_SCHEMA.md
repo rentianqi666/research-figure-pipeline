@@ -95,6 +95,16 @@ Dimensions: `correctness`, `completeness`, `readability`, `honesty`, `exports`,
 `resolutions[]` (per field: `resolved`, `method`, `description`), `n_fields`, `n_resolved`,
 `unresolved`.
 
+Resolution order for one field: an exact column key, then the distinctive words of a column
+header plus a statistic alias, then a **subset-qualified statistic** when the field names a
+level of a real grouping column (`median_strength_28_day` -> median of strength over the
+rows with `Age (day) = 28.0`), then the summary table. The `method` string of every resolved
+field names the filter and the n it used, so any value can be recomputed from the table.
+`answer` / `result` / `conclusion` / `summary` / `finding` resolve to the one-sentence
+`answer`; `figure` resolves to the file list; `p_value`, `correlation`, `slope`, `r_squared`,
+`n`, `missing`, `duplicates` map to the corresponding computed quantity. Anything that no
+computed value matches stays `null` and is listed in `unresolved`.
+
 ## `run`
 
 `generated_at_utc`, `wall_time_s`, `status`, `status_reason`, `environment`, `run_log`,

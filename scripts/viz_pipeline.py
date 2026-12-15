@@ -466,6 +466,8 @@ def main(argv=None):
         ctx.say("error", "unhandled", error=repr(exc), trace=traceback.format_exc()[-2000:])
         ctx.limitations.append("Unhandled error: %r" % (exc,))
 
+    answer_payload = report_mod.answer_text(analyses, prof) if prof else {"en": None, "zh": None}
+
     # global checks
     all_checks = []
     for f in figures_out:
@@ -487,6 +489,8 @@ def main(argv=None):
             "provenance": prov,
             "case_id": case.get("case_id"),
             "status": status,
+            "answer": answer_payload,
+            "frame": frame,
         })
         contract_info = {
             "source": case.get("contract_source"),
@@ -541,7 +545,7 @@ def main(argv=None):
         "changes": ctx.changes,
         "limitations": ctx.limitations,
         "advisories": advisories,
-        "answer": report_mod.answer_text(analyses, prof),
+        "answer": answer_payload,
         "uncertainty": report_mod.uncertainty_block(prof, analyses),
         "artifacts": {},
         "argv": sys.argv[1:],

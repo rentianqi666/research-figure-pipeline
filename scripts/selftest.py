@@ -232,6 +232,46 @@ def test_failure_path(tmp):
         check("failure.reason present", bool(result.get("status_reason")), result.get("status_reason"))
 
 
+def test_contract_resolution(tmp):
+    """A contract field that names a subset must resolve to the subset's own statistic."""
+    data = os.path.join(ROOT, "examples", "synthetic", "data_smoke.csv")
+    if not os.path.isfile(data):
+        subprocess.run([PY, os.path.join(ROOT, "examples", "synthetic", "make_data.py")],
+                       capture_output=True, text=True)
+    case = os.path.join(tmp, "contract_case.json")
+    common.write_json(case, {
+        "case_id": "contract-subset",
+        "question": "Compare the response between the three treatments.",
+        "data": data,
+        "output_contract": ["case_id", "answer", "median_response_low_dose", "p_value", "figure"],
+    })
+    out = os.path.join(tmp, "contract_out")
+    proc = run_pipeline(case, out)
+    check("contract.exit0", proc.returncode == 0, proc.stderr[-300:])
+    path = os.path.join(out, "result.json")
+    if not check("contract.result exists", os.path.isfile(path)):
+        return
+    result = json.load(open(path, encoding="utf-8"))
+    unresolved = result.get("output_contract_unresolved") or []
+    check("contract.all resolved", not unresolved, unresolved)
+    # the subset statistic must equal the median computed directly from the rows
+    values = []
+    with open(data, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["treatment"] == "low-dose":
+                values.append(float(row["response (mg/L)"]))
+    values.sort()
+    n = len(values)
+    mid = n // 2
+    expected = values[mid] if n % 2 else (values[mid - 1] + values[mid]) / 2.0
+    got = (result.get("output_contract_fields") or {}).get("median_response_low_dose")
+    check("contract.subset statistic matches",
+          got is not None and abs(float(got) - expected) < 1e-9, "%s vs %s" % (got, expected))
+    answer = (result.get("answer") or {}).get("en") or ""
+    check("contract.answer sentence", "n =" in answer and "response" in answer, answer[:80])
+    check("contract.uncertainty present", isinstance(result.get("uncertainty"), dict))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verbose", action="store_true")
@@ -243,6 +283,7 @@ def main():
         test_encoding_detection(tmp)
         test_smoke(tmp)
         test_awkward(tmp)
+        test_contract_resolution(tmp)
         test_failure_path(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

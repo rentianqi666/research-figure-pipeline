@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 import re
 
-from . import common
+from . import common, statsx
 
 PIPELINE_VERSION = "1.0.0"
 
@@ -86,6 +86,11 @@ def _resolve_one(name, spec, ctx, col_index, analyses, figures, summary, prov, c
 
     if k in ("caseid", "case", "id") or "caseid" in k:
         return case_id, "case identifier from case.json"
+    if k in ("answer", "result", "conclusion", "summary", "finding", "answertext",
+             "mainresult", "keyresult", "mainfinding"):
+        ans = ctx.get("answer") or {}
+        if ans.get("en"):
+            return ans["en"], "one-sentence answer derived from the computed statistics"
     if any(t in ("status", "outcome", "state") for t in tokens) and "stat" not in k:
         return ctx.get("status"), "run status"
     if "caption" in k or "legend" in k and "legendtext" in k:
@@ -156,8 +161,12 @@ def _resolve_one(name, spec, ctx, col_index, analyses, figures, summary, prov, c
         return ctx["profile"].get("n_rows"), "row count of the table"
 
     # column + statistic, e.g. "median_compressive_strength" or "cement_mean"
+    subset = _level_token(ctx, name)
+    exclude_group = subset[0] if subset else None
     col = None
     for key, meta in col_index.items():
+        if exclude_group and meta["name"] == exclude_group:
+            continue
         if key and key in k:
             if col is None or len(key) > len(_key(col["name"])):
                 col = meta
@@ -167,6 +176,8 @@ def _resolve_one(name, spec, ctx, col_index, analyses, figures, summary, prov, c
         # against "Cement (component 1)(kg in a m^3 mixture)").
         best_score = 0
         for meta in ctx["profile"].get("columns", []):
+            if exclude_group and meta["name"] == exclude_group:
+                continue
             words = [w for w in re.split(r"[^a-z0-9]+", str(meta["name"]).lower())
                      if len(w) >= 4 and w not in _STOPWORDS]
             score = sum(1 for w in words if w in k)
@@ -182,7 +193,20 @@ def _resolve_one(name, spec, ctx, col_index, analyses, figures, summary, prov, c
             break
     if stat is None and col is not None and "stat" in joined:
         stat = "mean"
+    if subset is not None and stat == "count" and col is None:
+        # "n_28_day" counts the rows at that level; no measure column is involved
+        value, detail = _stat_on_subset(ctx, None, "count", subset)
+        if value is not None:
+            return value, detail
     if col is not None and stat is not None:
+        # a field may name a subset as well as a statistic: "median_strength_28_day"
+        # means the median of strength over the rows whose level token is 28. This is
+        # resolved only when the token matches a level of a real grouping column, and the
+        # method string records the filter, so a reader can recompute it.
+        if subset is not None:
+            value, detail = _stat_on_subset(ctx, col, stat, subset)
+            if value is not None:
+                return value, detail
         st = col.get("stats") or {}
         if stat == "count":
             return st.get("n"), "analysed n of column %s" % col["name"]
@@ -207,6 +231,95 @@ def _resolve_one(name, spec, ctx, col_index, analyses, figures, summary, prov, c
                 if stat_name in k and row.get(stat_name) is not None:
                     return row[stat_name], "%s of %s from the summary table" % (stat_name, row["column"])
     return None, "no computed value matched this field name; left null rather than guessed"
+
+
+def _level_token(ctx, name):
+    """Find a level of a grouping column that appears as a whole token in the field name."""
+    tokens = set(_tokenise(name))
+    joined = "".join(_tokenise(name))
+    if not tokens:
+        return None
+    frame = ctx.get("frame")
+    best = None
+    for meta in ctx["profile"].get("columns", []):
+        levels = meta.get("levels") or []
+        if not levels and (meta.get("n_unique") or 0) <= 15 and frame is not None:
+            # a low-cardinality numeric column (age, dose) is a grouping in disguise; its
+            # levels are the distinct values, which is what the field name will name
+            try:
+                from . import loader
+                raw = loader.frame_values(frame, meta["name"])
+                levels = sorted({str(v) for v in raw if v is not None},
+                                key=lambda s: (float(s) if _is_number(s) else float("inf"), s))
+            except Exception:  # noqa: BLE001
+                levels = []
+        if not levels:
+            continue
+        for level in levels:
+            norm = _level_key(level)
+            # a hyphenated level ("low-dose") never equals a single token, so the joined
+            # form is checked as well; the length floor keeps one-character codes out
+            if len(norm) < 2 or not (norm in tokens or norm in joined):
+                continue
+            if best is None or len(norm) > len(_level_key(best[1])):
+                best = (meta["name"], level)
+    return best
+
+
+def _is_number(text):
+    try:
+        float(text)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def _level_key(value):
+    """Comparable form of a level: 28 and 28.0 are the same level."""
+    text = str(value)
+    try:
+        number = float(text)
+    except (TypeError, ValueError):
+        return _key(text)
+    if number.is_integer():
+        return str(int(number))
+    return "%g" % number
+
+
+def _stat_on_subset(ctx, col, stat, subset):
+    """Compute a statistic over the rows whose grouping column equals one level."""
+    frame = ctx.get("frame")
+    if frame is None:
+        return None, "no frame available for a subset statistic"
+    from . import loader
+    from . import profile as profiling
+    group_col, level = subset
+    try:
+        group_values = loader.frame_values(frame, group_col)
+        measure_values = loader.frame_values(frame, col["name"]) if col is not None else None
+    except Exception:  # noqa: BLE001
+        return None, "columns unavailable for a subset statistic"
+    picked = []
+    if stat == "count":
+        n = sum(1 for gv in group_values
+                if gv is not None and _level_key(gv) == _level_key(level))
+        if n == 0:
+            return None, "no rows with %s = %s" % (group_col, level)
+        return n, "number of rows where %s = %s" % (group_col, level)
+    for gv, mv in zip(group_values, measure_values or []):
+        if gv is None or _level_key(gv) != _level_key(level):
+            continue
+        fv = profiling._to_float(mv)
+        if fv is not None:
+            picked.append(fv)
+    if not picked:
+        return None, "no rows with %s = %s" % (group_col, level)
+    st = statsx.describe(picked)
+    value = st.get(stat)
+    if value is None:
+        return None, "subset has no %s" % stat
+    return value, "%s of %s where %s = %s (n = %d)" % (
+        stat, col["name"], group_col, level, st.get("n", 0))
 
 
 def _claims(analyses):
