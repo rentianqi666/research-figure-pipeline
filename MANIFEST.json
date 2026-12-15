@@ -1,9 +1,9 @@
 {
   "$comment": "Inventory of the submission package. Regenerate with python3 scripts/manifest.py.",
   "root": ".",
-  "n_files": 47,
-  "n_text_files": 47,
-  "total_text_bytes": 439304,
+  "n_files": 48,
+  "n_text_files": 48,
+  "total_text_bytes": 445170,
   "limits": {
     "max_files": 50,
     "max_file_bytes": 512000,
@@ -19,21 +19,27 @@
     },
     {
       "path": "README.md",
-      "bytes": 3896,
+      "bytes": 4015,
       "text": true,
-      "sha256": "0b6b0e63b819e3bd6f8edf0a6ad5d5a68a0911947e69df37ea8d3322d4441f74"
+      "sha256": "9e0a6f7abbc9ef259965496154809db74b1a91558c476caddac0403d8a1f9746"
     },
     {
       "path": "SKILL.md",
-      "bytes": 10459,
+      "bytes": 10752,
       "text": true,
-      "sha256": "18c10e5140094e9d6c23964ed3e579749fd474d978c9ea457b39fbce530f93ba"
+      "sha256": "6c48b810d08167c4c87c46badfb98b656d83caf0f0c294a316c34265441002bd"
     },
     {
       "path": "SUBMISSION.md",
-      "bytes": 7802,
+      "bytes": 11503,
       "text": true,
-      "sha256": "65180a3807d4a8476db7233de5764fa23a34442e998bfb1ff935af758c3abaff"
+      "sha256": "7716e395b9ab050631947cca22129e18b26e119257aeafe1bc6214fe34df434b"
+    },
+    {
+      "path": "run.py",
+      "bytes": 707,
+      "text": true,
+      "sha256": "e6973ef7ce49d0831c94dc1aaaaff24fee994e11dd6b7f80556b2db02c2c0f07"
     },
     {
       "path": "config/chart_rules.json",
@@ -247,9 +253,9 @@
     },
     {
       "path": "scripts/report.py",
-      "bytes": 31607,
+      "bytes": 32653,
       "text": true,
-      "sha256": "f6ccf8730737690dc23ddec6c04905c32cb77fdf8c80fb36e99cf855243c675a"
+      "sha256": "a5791bc6f1f2ae815a6062d234560a1396c8f324963f255eba94870af61c0cdb"
     },
     {
       "path": "scripts/select.py",

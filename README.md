@@ -7,7 +7,8 @@ network.
 ## 30-second version
 
 ```bash
-python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
+python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output   # from the skill root
+python3 /skills/weekly-skill/run.py --case /input/case.json --out /app/output  # from anywhere
 cat /app/output/result.json | head -40
 ls /app/output/figures/
 ```

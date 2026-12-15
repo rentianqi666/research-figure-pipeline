@@ -49,7 +49,10 @@ outliers, the 95 % CI, assumption checks, refused tests and caveats) and `adviso
 ## Run it
 
 ```bash
+# from the skill root (where this file lives)
 python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
+# or, from anywhere, with the installed path - run.py resolves the package itself
+python3 /skills/weekly-skill/run.py --case /input/case.json --out /app/output
 ```
 
 That is the whole call. Useful flags:
@@ -63,8 +66,9 @@ That is the whole call. Useful flags:
 | `--no-render` | plan and compute statistics, write no image |
 | `--json-out PATH` | also write the run summary JSON |
 
-Run it from the skill root so `scripts/` resolves, or pass an absolute script path; the
-script fixes `sys.path` itself. Exit code 0 means success or partial, 2 means the input
+Both entry points fix `sys.path` themselves, so the working directory does not matter.
+If the skill is installed somewhere other than `/skills/weekly-skill`, replace that prefix
+with wherever `SKILL.md` is. Exit code 0 means success or partial, 2 means the input
 could not be read at all.
 
 ## If the case input is not where you expect

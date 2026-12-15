@@ -522,6 +522,30 @@ def report_md(result):
         lines.append("")
         lines.append("> " + str(after).replace("\n", "\n> "))
         lines.append("")
+    answer = result.get("answer") or {}
+    if answer.get("en"):
+        lines.append("## Answer")
+        lines.append("")
+        lines.append(answer["en"])
+        lines.append("")
+        if answer.get("zh"):
+            lines.append(answer["zh"])
+            lines.append("")
+    unc = result.get("uncertainty") or {}
+    if unc.get("caveats") or unc.get("ci95"):
+        lines.append("## Uncertainty")
+        lines.append("")
+        if unc.get("ci95"):
+            ci = unc["ci95"]
+            where = (" (%s)" % ci["group"]) if ci.get("group") is not None else ""
+            lo, hi = (ci.get("value") or [None, None])[:2]
+            lines.append("- %s%s: %s to %s (n = %s)" % (
+                ci.get("statistic"), where, common.fmt_num(lo), common.fmt_num(hi), ci.get("n")))
+        if unc.get("missing_cells"):
+            lines.append("- %d missing cell(s), excluded pairwise and never imputed" % unc["missing_cells"])
+        for caveat in unc.get("caveats") or []:
+            lines.append("- " + caveat)
+        lines.append("")
     lines.append("## Input")
     lines.append("")
     data = result["inputs"]["data"] or {}

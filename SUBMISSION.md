@@ -90,3 +90,25 @@ python3 scripts/viz_pipeline.py --case /input/case.json --out /app/output
 - 中文字体依赖系统字体；找不到 CJK 字体时会在 `limitations` 中明确记录，而不是静默输出方块。
 - 统计为纯 Python 实现（无 SciPy）：提供 Welch t、单因素 ANOVA、Pearson/Spearman、OLS 与置信带、D'Agostino-Pearson 正态性、Brown-Forsythe 方差齐性、Holm 校正、置换检验兜底；**不做**混合模型、生存分析、重复测量方差分析。
 - 组织方的正式案例输入未公开，本作品在其**公开原始数据**上验证，不声称跑过组织方案例。
+
+## 6. 评分表 → 证据映射
+
+| 维度（分值） | 评分点 | 作品里的证据（可直接打开核对） |
+|-|-|-|
+| 实际效果 40 | 任务完成度 15 | `SKILL.md` 的 Run it 一节是一条命令即可完成；`scripts/viz_pipeline.py` 与根目录 `run.py` 两个入口；每次运行产出 `result.json` + `figures/*` + `REPORT.md` |
+| | 结果正确性 15 | `result.json.answer`（中英各一句，由计算值生成）；`analyses` 内保存检验名/统计量/自由度/p/效应量；`checks` 里 `data.marks_match_source` 把"画出来的数"与"重算的数"逐项对齐 |
+| | 结果完整性 5 | 每图齐备：坐标轴标目+单位、刻度、图例或色标、误差线/须线定义、n、面板编号、导出格式与 dpi；`figures/figN_caption.md` 含中英图注与元素表 |
+| | 结果可核验性 5 | `figures/figN_data.csv` 即实际绘制值；`data/analysis_table.csv` 归一化表；`logs/run.log` 分阶段时间戳；`scripts/selftest.py` 48 条断言；`MANIFEST.json` 逐文件 sha256 |
+| 使用增益 25 | 质量增益 15 | `examples/synthetic/compare.py` 在同一份合成数据上对照"基线脚本 vs 本 Skill"，从产物测量 9 项属性（单位、图注、300dpi、物理宽度、第二编码通道、绘制值落盘、契约字段、自检记录、重跑一致） |
+| | 效率增益 5 | 单次调用完成规划→统计→渲染→自检→契约解析；无网络、无 matplotlib；`--no-render` 可只出统计 |
+| | 增益可验证性 5 | `compare.py` 每次现场重算并写 `compare.json`；基线脚本与数据都在包内，结论可复跑 |
+| 创新增益 15 | 新增能力 5 | 规则表驱动的图型选择（含否决理由）；**有序水平识别**（Age 14 水平不再当连续量回归）；**类码保护**（class=1/2/3 不当连续量）；灰度/色觉障碍双检；契约字段自动解析；绘制值落盘回溯 |
+| | 方法改进 5 | 零重依赖自研 SVG+PNG 渲染；内置 BIFF8 `.xls` 与 XLSX 读取器；`.names` 数据字典解析（含"首列为未列出的 class"对齐规则）；纯 Python 统计（Welch/ANOVA/Holm/OLS 置信带/置换检验兜底） |
+| | 创新证据 5 | `result.json.decisions` 记录每个选择与理由；`figures[].rejected_alternatives` 记录被否决的图型及原因；`checks.results` 给出实测阈值对比 |
+| 可靠体验 10 | 调用与易用性 3 | `SKILL.md` 的 Run it（含 `/skills/weekly-skill` 绝对路径与 `run.py`）；`--data/--question/--journal/--width-mm/--dpi/--no-render` 覆盖常见偏差 |
+| | 运行稳定性 4 | 同一输入两次运行图字节相同（`selftest.py` 断言）；缺 Pillow 仍出 SVG 并在 `limitations` 说明；缺 CJK 字体降级为 ASCII 并记录 |
+| | 异常处理 3 | 空表/坏文件 → `status: failed` + 原因 + 退出码 2；缺失/重复/离群/小样本组 → 如实计入 `advisories`、`uncertainty.test_refusals`，不静默修补 |
+| 生态贡献 10 | 文档完整性 3 | `SKILL.md` + `README.md` + `references/` 十篇（流程、选图、编码、标注图注、导出、结果 schema、排错、字体、自检、边界）+ `MANIFEST.json` |
+| | 资源可复用性 4 | 三份配置（规则表/调色板/期刊规格）可直接改；`templates/` 两件；`examples/synthetic/make_data.py` 固定种子可复现 |
+| | 分享推广价值 3 | 公开仓库 <https://github.com/rentianqi666/research-figure-pipeline>（与本提交包同一份内容、匿名可开）；合成示例与对照脚本可直接复用到别的数据 |
+| GitHub +5 | 匿名可开 | `GITHUB_URL.txt` 第一行即链接；已用未登录窗口校验 `github.com/…` 与 `raw.githubusercontent.com/…/main/SKILL.md` 均为 200 |
